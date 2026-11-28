@@ -262,7 +262,7 @@
         "button {opacity: 0 !important; pointer-events: none !important;}"
       ],
       "settings": {
-        "layout_type": "container",
+        "layout_type": "fullwidth",
         "desktop_height": "desktop-adapt-image",
         "desktop_custom_height": 450,
         "mobile_height": "mobile-adapt-image",
