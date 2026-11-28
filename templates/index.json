@@ -262,7 +262,7 @@
         "button {opacity: 0 !important; pointer-events: none !important;}"
       ],
       "settings": {
-        "layout_type": "fullwidth",
+        "layout_type": "container",
         "desktop_height": "desktop-adapt-image",
         "desktop_custom_height": 450,
         "mobile_height": "mobile-adapt-image",
@@ -367,7 +367,7 @@
         "heading_alignment": "left",
         "columns_desktop": 5,
         "columns_mobile": 3,
-        "card_height": 190,
+        "card_height": 180,
         "enable_slider": true,
         "infinite": true,
         "show_arrows": false,
