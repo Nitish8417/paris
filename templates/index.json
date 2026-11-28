@@ -380,8 +380,8 @@
         "divider_color": "#000041",
         "arrow_bg": "#000000",
         "arrow_color": "#f4f1ff",
-        "top_space_desktop": 30,
-        "bottom_space_desktop": 30,
+        "top_space_desktop": 20,
+        "bottom_space_desktop": 20,
         "top_space_mobile": 15,
         "bottom_space_mobile": 15
       }
