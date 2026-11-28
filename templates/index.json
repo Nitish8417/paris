@@ -210,8 +210,8 @@
         "slide_RPf7kT": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/techty_web_banners_6.jpg",
-            "image_mobile": "shopify://shop_images/techty_web_banners_6.jpg",
+            "image_desktop": "shopify://shop_images/techty_web_banners_6_f3fcf3ca-c0c2-4b85-89ff-52d6a3a3e707.jpg",
+            "image_mobile": "shopify://shop_images/techty_web_banners_6_f3fcf3ca-c0c2-4b85-89ff-52d6a3a3e707.jpg",
             "subheading": "",
             "heading": "",
             "heading_size": "h3",
@@ -224,8 +224,8 @@
             "content_width": "medium",
             "mobile_content_position": "down-start",
             "mobile_content_alignment": "left",
-            "btn_text_1": "Shop now",
-            "btn_link_1": "shopify://collections/promate",
+            "btn_text_1": "",
+            "btn_link_1": "shopify://products/promate-20000mah-power-bank-3-piece-usb-c-cable-kit-bundle",
             "btn_size_1": "small",
             "btn_as_link_1": false,
             "btn_text_2": "",
