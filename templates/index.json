@@ -35,11 +35,11 @@
     "slideshow_AwDwyy": {
       "type": "slideshow",
       "blocks": {
-        "slide_HrdFKc": {
+        "slide_YKJ9Ui": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/techty_web_banners_1_6ae562cf-1825-4976-b9db-27bfbab1f876.png",
-            "image_mobile": "shopify://shop_images/techty_web_banners_2.png",
+            "image_desktop": "shopify://shop_images/Camping_d52b4e85-caf9-441d-b184-ac6ff217599f.webp",
+            "image_mobile": "shopify://shop_images/Camping_d52b4e85-caf9-441d-b184-ac6ff217599f.webp",
             "subheading": "",
             "heading": "",
             "heading_size": "h2",
@@ -53,7 +53,7 @@
             "mobile_content_position": "down-start",
             "mobile_content_alignment": "left",
             "btn_text_1": "Shop now",
-            "btn_link_1": "shopify://collections/gifts-worth-giving",
+            "btn_link_1": "shopify://collections/camping-essentials",
             "btn_size_1": "medium",
             "btn_as_link_1": false,
             "btn_text_2": "",
@@ -78,11 +78,11 @@
             "btn_hover_border_color_2": "#ffffff"
           }
         },
-        "slide_YKJ9Ui": {
+        "slide_HrdFKc": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/Camping_d52b4e85-caf9-441d-b184-ac6ff217599f.webp",
-            "image_mobile": "shopify://shop_images/Camping_d52b4e85-caf9-441d-b184-ac6ff217599f.webp",
+            "image_desktop": "shopify://shop_images/techty_web_banners_1_6ae562cf-1825-4976-b9db-27bfbab1f876.png",
+            "image_mobile": "shopify://shop_images/techty_web_banners_2.png",
             "subheading": "",
             "heading": "",
             "heading_size": "h2",
@@ -96,7 +96,7 @@
             "mobile_content_position": "down-start",
             "mobile_content_alignment": "left",
             "btn_text_1": "Shop now",
-            "btn_link_1": "shopify://collections/camping-essentials",
+            "btn_link_1": "shopify://collections/gifts-worth-giving",
             "btn_size_1": "medium",
             "btn_as_link_1": false,
             "btn_text_2": "",
@@ -252,8 +252,8 @@
         }
       },
       "block_order": [
-        "slide_HrdFKc",
         "slide_YKJ9Ui",
+        "slide_HrdFKc",
         "slide_3AR3Cp",
         "slide_7RVMP8",
         "slide_RPf7kT"
