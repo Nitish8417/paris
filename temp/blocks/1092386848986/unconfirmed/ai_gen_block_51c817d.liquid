@@ -1,0 +1,53 @@
+{% doc %}
+  @prompt
+    Just an empty space from 6point to 40 point empty space that I have control over to change. Please add it 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-space-spacer-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    height: {{ block.settings.space_height }}px;
+    min-height: 6px;
+    box-sizing: border-box;
+  }
+{% endstyle %}
+
+<div class="ai-space-spacer-{{ ai_gen_id }}" aria-hidden="true" {{ block.shopify_attributes }}></div>
+
+{% schema %}
+{
+  "name": "Adjustable empty space",
+  "settings": [
+    {
+      "type": "range",
+      "id": "space_height",
+      "label": "Space height",
+      "min": 6,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "desktop_width_percent",
+      "label": "Desktop width",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Adjustable empty space"
+    }
+  ],
+  "tag": null,
+  "class": "adjustable-empty-space"
+}
+{% endschema %}
