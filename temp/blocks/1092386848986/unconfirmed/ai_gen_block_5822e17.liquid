@@ -1,6 +1,299 @@
+{% doc %}
+  @prompt
+    Create a clean, compact collection carousel block for Techty that matches the current Paris theme's fonts and colour schemes. Do not remove or alter the existing Collection carousel or slideshow.
+    
+    CONTENT
+    - Editable heading, default "Techty Collections".
+    - Each card is its own "Collection" block so collections are easy to add, remove, reorder and edit. Each block has: a collection picker (the card automatically uses that collection's image, title and URL), an optional image override, and an optional label override.
+    - The whole card links to the selected collection. Never hardcode URLs or images.
+    - If the existing Collection carousel's selections can be read, reuse exactly its collections, images and labels in the same order (Special Offers, In-Ear Buds, Smart Watches, Home Security, Power Banks, Gaming, Car Tech Accessories, Personal Care, Home Gadgets). Otherwise leave the pickers empty.
+    
+    SCROLLING
+    - Horizontally scrollable row. NO left/right arrows, NO dots, NO autoplay.
+    - Mobile: native swipe scrolling with scroll-snap and a hidden scrollbar. About 2.5 cards visible so the next card peeks in.
+    - Desktop: scrollable with trackpad/shift-scroll and click-and-drag with the mouse (a drag must not trigger the link).
+    
+    LAYOUT DEFAULTS
+    - Mobile: card width 36% of screen, image height 110px, gap between cards 10px, heading-to-cards gap 12px, image-to-title gap 8px, top/bottom padding 15px.
+    - Desktop: card width 210px, image height 190px, gap between cards 20px, heading-to-cards gap 20px, image-to-title gap 10px, top/bottom padding 30px.
+    - No fixed-height wrappers and no blank space above or below the images.
+    
+    CARD STYLE
+    - Image sits in a rounded tile (corner radius setting, default 12px) with a background colour setting, default black, so dark collection images blend in.
+    - Images use object-fit: contain (no cropping), with a small inner padding setting (default 6px).
+    - Title below the image, semibold, centred, max 2 lines with ellipsis, all cards equal height.
+    - Subtle image zoom on hover (desktop only).
+    
+    SETTINGS (separate desktop and mobile values)
+    Card width, image height, gap between cards, heading-to-cards gap, image-to-title gap, top padding, bottom padding, heading size, heading alignment, title size, title alignment. Shared: card background colour, corner radius, image padding, colour scheme.
+    
+    QUALITY
+    Responsive lazy-loaded images, accessible links labelled with the collection title, visible keyboard focus, and respect prefers-reduced-motion. The block can be added more than once on a page (e.g. "Shop by Category" and "Shop by Brand"), each with its own collections., Create a clean, compact collection carousel block for Techty that matches the current Paris theme's fonts and colour schemes. Do not remove or alter the existing Collection carousel or slideshow.
+    
+    CONTENT
+    - Editable heading, default "Techty Collections".
+    - Two card types, each its own block so cards are easy to add, remove, reorder and edit, and can be mixed in any order:
+      1. "Collection" card: a collection picker (the card automatically uses that collection's image, title and URL), an optional custom image that replaces the collection image, and an optional label override. The whole card links to the selected collection.
+      2. "Custom" card: a custom image picker, a label text field, and a link picker (any page, product, collection or URL). Use it for promos, brands or campaigns such as Black Friday. If no link is set, the card is not clickable.
+    - Never hardcode URLs or images; everything comes from the block settings.
+    - If the existing Collection carousel's selections can be read, reuse exactly its collections, images and labels as Collection cards in the same order (Special Offers, In-Ear Buds, Smart Watches, Home Security, Power Banks, Gaming, Car Tech Accessories, Personal Care, Home Gadgets). Otherwise leave the pickers empty.
+    
+    SCROLLING
+    - Horizontally scrollable row. NO left/right arrows, NO dots, NO autoplay.
+    - Mobile: native swipe scrolling with scroll-snap and a hidden scrollbar. About 2.5 cards visible so the next card peeks in.
+    - Desktop: scrollable with trackpad/shift-scroll and click-and-drag with the mouse (a drag must not trigger the link).
+    
+    LAYOUT DEFAULTS
+    - Mobile: card width 36% of screen, image height 110px, gap between cards 10px, heading-to-cards gap 12px, image-to-title gap 8px, top/bottom padding 15px.
+    - Desktop: card width 210px, image height 190px, gap between cards 20px, heading-to-cards gap 20px, image-to-title gap 10px, top/bottom padding 30px.
+    - No fixed-height wrappers and no blank space above or below the images.
+    
+    CARD STYLE
+    - Image sits in a rounded tile (corner radius setting, default 12px) with a background colour setting, default black, so dark images blend in.
+    - Images use object-fit: contain (no cropping), with a small inner padding setting (default 6px).
+    - Title below the image, semibold, centred, max 2 lines with ellipsis, all cards equal height.
+    - Subtle image zoom on hover (desktop only).
+    
+    SETTINGS (separate desktop and mobile values)
+    Card width, image height, gap between cards, heading-to-cards gap, image-to-title gap, top padding, bottom padding, heading size, heading alignment, title size, title alignment. Shared: card background colour, corner radius, image padding, colour scheme.
+    
+    QUALITY
+    Responsive lazy-loaded images, accessible links labelled with the card title, visible keyboard focus, and respect prefers-reduced-motion. The block can be added more than once on a page (e.g. "Shop by Category" and "Shop by Brand"), each with its own cards.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% style %}
+  .ai-collection-carousel-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: {{ block.settings.padding_top_mobile }}px 0 {{ block.settings.padding_bottom_mobile }}px;
+    color: rgb(var(--color-foreground, 0 0 0));
+  }
+  .ai-collection-carousel-{{ ai_gen_id }}__inner { width: 100%; }
+  .ai-collection-carousel-{{ ai_gen_id }}__heading {
+    margin: 0 0 {{ block.settings.heading_gap_mobile }}px;
+    font-family: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+    font-size: {{ block.settings.heading_size_mobile }}px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: {{ block.settings.heading_alignment_mobile }};
+    color: inherit;
+  }
+  .ai-collection-carousel-{{ ai_gen_id }}__track {
+    display: flex;
+    gap: {{ block.settings.card_gap_mobile }}px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+    user-select: none;
+    padding: 1px 1px 4px;
+  }
+  .ai-collection-carousel-{{ ai_gen_id }}__track::-webkit-scrollbar { display: none; }
+  .ai-collection-carousel-{{ ai_gen_id }}__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+  .ai-collection-carousel-{{ ai_gen_id }}__card {
+    display: flex;
+    flex: 0 0 {{ block.settings.card_width_mobile }}%;
+    flex-direction: column;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    scroll-snap-align: start;
+    -webkit-user-drag: none;
+  }
+  .ai-collection-carousel-{{ ai_gen_id }}__tile {
+    box-sizing: border-box;
+    width: 100%;
+    height: {{ block.settings.image_height_mobile }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: {{ block.settings.corner_radius }}px;
+    background: {{ block.settings.card_background }};
+    padding: {{ block.settings.image_padding }}px;
+  }
+  .ai-collection-carousel-{{ ai_gen_id }}__tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 180ms ease;
+    -webkit-user-drag: none;
+  }
+  .ai-collection-carousel-{{ ai_gen_id }}__title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    min-height: 2.5em;
+    margin-top: {{ block.settings.title_gap_mobile }}px;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: {{ block.settings.title_size_mobile }}px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: {{ block.settings.title_alignment_mobile }};
+    color: inherit;
+    overflow-wrap: anywhere;
+  }
+  .ai-collection-carousel-{{ ai_gen_id }}__card:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 3px; }
+  @media (hover: hover) and (pointer: fine) {
+    .ai-collection-carousel-{{ ai_gen_id }}__card:hover .ai-collection-carousel-{{ ai_gen_id }}__tile img { transform: scale(1.035); }
+  }
+  @media screen and (min-width: 750px) {
+    .ai-collection-carousel-{{ ai_gen_id }} { padding-top: {{ block.settings.padding_top_desktop }}px; padding-bottom: {{ block.settings.padding_bottom_desktop }}px; }
+    .ai-collection-carousel-{{ ai_gen_id }}__heading { margin-bottom: {{ block.settings.heading_gap_desktop }}px; font-size: {{ block.settings.heading_size_desktop }}px; text-align: {{ block.settings.heading_alignment_desktop }}; }
+    .ai-collection-carousel-{{ ai_gen_id }}__track { gap: {{ block.settings.card_gap_desktop }}px; }
+    .ai-collection-carousel-{{ ai_gen_id }}__card { flex-basis: {{ block.settings.card_width_desktop }}px; }
+    .ai-collection-carousel-{{ ai_gen_id }}__tile { height: {{ block.settings.image_height_desktop }}px; }
+    .ai-collection-carousel-{{ ai_gen_id }}__title { margin-top: {{ block.settings.title_gap_desktop }}px; font-size: {{ block.settings.title_size_desktop }}px; text-align: {{ block.settings.title_alignment_desktop }}; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ai-collection-carousel-{{ ai_gen_id }}__tile img { transition: none; }
+  }
+{% endstyle %}
+<collection-carousel-{{ ai_gen_id }} class="ai-collection-carousel-{{ ai_gen_id }}" style="width: {{ block.settings.desktop_width_percent }}%;" {{ block.shopify_attributes }}>
+  <div class="ai-collection-carousel-{{ ai_gen_id }}__inner">
+    {% if block.settings.heading != blank %}<h2 class="ai-collection-carousel-{{ ai_gen_id }}__heading">{{ block.settings.heading | escape }}</h2>{% endif %}
+    <div class="ai-collection-carousel-{{ ai_gen_id }}__track" role="list" aria-label="{{ block.settings.heading | default: 'Collections' | escape }}">
+      {% for collection in block.settings.collections %}
+        {% if collection != blank %}
+          {% assign card_title = collection.title %}
+          {% assign card_image = collection.featured_image %}
+          {% assign custom_image_key = 'collection_' | append: forloop.index | append: '_image' %}
+          {% assign custom_label_key = 'collection_' | append: forloop.index | append: '_label' %}
+          {% if block.settings[custom_image_key] != blank %}{% assign card_image = block.settings[custom_image_key] %}{% endif %}
+          {% if block.settings[custom_label_key] != blank %}{% assign card_title = block.settings[custom_label_key] %}{% endif %}
+          <a class="ai-collection-carousel-{{ ai_gen_id }}__card" href="{{ collection.url }}" aria-label="{{ card_title | escape }}" role="listitem" draggable="false">
+            <span class="ai-collection-carousel-{{ ai_gen_id }}__tile">
+              {% if card_image != blank %}
+                <img src="{{ card_image | image_url: width: 800 }}" alt="{{ card_image.alt | default: card_title | escape }}" loading="lazy" width="{{ card_image.width }}" height="{{ card_image.height }}" draggable="false">
+              {% else %}
+                <span class="ai-collection-carousel-{{ ai_gen_id }}__placeholder">{{ 'collection-apparel-1' | placeholder_svg_tag }}</span>
+              {% endif %}
+            </span>
+            <span class="ai-collection-carousel-{{ ai_gen_id }}__title">{{ card_title | escape }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</collection-carousel-{{ ai_gen_id }}>
+<script>
+  (() => {
+    const tag = 'collection-carousel-{{ ai_gen_id }}';
+    if (customElements.get(tag)) return;
+    class CollectionCarousel extends HTMLElement {
+      connectedCallback() {
+        this.track = this.querySelector('.ai-collection-carousel-{{ ai_gen_id }}__track');
+        if (!this.track) return;
+        this.down = false;
+        this.moved = false;
+        this.startX = 0;
+        this.startScroll = 0;
+        this.onPointerDown = (event) => {
+          if (event.pointerType === 'touch' || event.button !== 0) return;
+          this.down = true;
+          this.moved = false;
+          this.startX = event.clientX;
+          this.startScroll = this.track.scrollLeft;
+          this.track.classList.add('is-dragging');
+        };
+        this.onPointerMove = (event) => {
+          if (!this.down) return;
+          const distance = event.clientX - this.startX;
+          if (Math.abs(distance) > 5) this.moved = true;
+          if (this.moved) {
+            this.track.scrollLeft = this.startScroll - distance;
+            event.preventDefault();
+          }
+        };
+        this.onPointerUp = () => {
+          if (!this.down) return;
+          this.down = false;
+          this.track.classList.remove('is-dragging');
+          if (this.moved) {
+            this.suppressClick = true;
+            window.setTimeout(() => { this.suppressClick = false; }, 0);
+          }
+        };
+        this.onClick = (event) => { if (this.suppressClick) { event.preventDefault(); event.stopPropagation(); } };
+        this.track.addEventListener('pointerdown', this.onPointerDown);
+        window.addEventListener('pointermove', this.onPointerMove, { passive: false });
+        window.addEventListener('pointerup', this.onPointerUp);
+        window.addEventListener('pointercancel', this.onPointerUp);
+        this.track.addEventListener('click', this.onClick, true);
+      }
+      disconnectedCallback() {
+        if (!this.track) return;
+        this.track.removeEventListener('pointerdown', this.onPointerDown);
+        this.track.removeEventListener('click', this.onClick, true);
+        window.removeEventListener('pointermove', this.onPointerMove);
+        window.removeEventListener('pointerup', this.onPointerUp);
+        window.removeEventListener('pointercancel', this.onPointerUp);
+      }
+    }
+    customElements.define(tag, CollectionCarousel);
+  })();
+</script>
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "Collection carousel",
+  "tag": null,
+  "class": "collection-carousel-block",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Techty Collections" },
+    { "type": "collection_list", "id": "collections", "label": "Collections", "limit": 20 },
+    { "type": "image_picker", "id": "collection_1_image", "label": "Collection 1 image override" },
+    { "type": "text", "id": "collection_1_label", "label": "Collection 1 label override" },
+    { "type": "image_picker", "id": "collection_2_image", "label": "Collection 2 image override" },
+    { "type": "text", "id": "collection_2_label", "label": "Collection 2 label override" },
+    { "type": "image_picker", "id": "collection_3_image", "label": "Collection 3 image override" },
+    { "type": "text", "id": "collection_3_label", "label": "Collection 3 label override" },
+    { "type": "image_picker", "id": "collection_4_image", "label": "Collection 4 image override" },
+    { "type": "text", "id": "collection_4_label", "label": "Collection 4 label override" },
+    { "type": "image_picker", "id": "collection_5_image", "label": "Collection 5 image override" },
+    { "type": "text", "id": "collection_5_label", "label": "Collection 5 label override" },
+    { "type": "image_picker", "id": "collection_6_image", "label": "Collection 6 image override" },
+    { "type": "text", "id": "collection_6_label", "label": "Collection 6 label override" },
+    { "type": "image_picker", "id": "collection_7_image", "label": "Collection 7 image override" },
+    { "type": "text", "id": "collection_7_label", "label": "Collection 7 label override" },
+    { "type": "image_picker", "id": "collection_8_image", "label": "Collection 8 image override" },
+    { "type": "text", "id": "collection_8_label", "label": "Collection 8 label override" },
+    { "type": "image_picker", "id": "collection_9_image", "label": "Collection 9 image override" },
+    { "type": "text", "id": "collection_9_label", "label": "Collection 9 label override" },
+    { "type": "header", "content": "Desktop layout" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop block width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "card_width_desktop", "label": "Card width", "min": 120, "max": 320, "step": 10, "unit": "px", "default": 210 },
+    { "type": "range", "id": "image_height_desktop", "label": "Image height", "min": 100, "max": 300, "step": 10, "unit": "px", "default": 190 },
+    { "type": "range", "id": "card_gap_desktop", "label": "Card gap", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "heading_gap_desktop", "label": "Heading gap", "min": 0, "max": 50, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "title_gap_desktop", "label": "Image-to-title gap", "min": 0, "max": 30, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "padding_top_desktop", "label": "Top padding", "min": 0, "max": 60, "step": 5, "unit": "px", "default": 30 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Bottom padding", "min": 0, "max": 60, "step": 5, "unit": "px", "default": 30 },
+    { "type": "range", "id": "heading_size_desktop", "label": "Heading size", "min": 14, "max": 40, "step": 2, "unit": "px", "default": 24 },
+    { "type": "select", "id": "heading_alignment_desktop", "label": "Heading alignment", "options": [{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}], "default": "left" },
+    { "type": "range", "id": "title_size_desktop", "label": "Title size", "min": 10, "max": 24, "step": 2, "unit": "px", "default": 14 },
+    { "type": "select", "id": "title_alignment_desktop", "label": "Title alignment", "options": [{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}], "default": "center" },
+    { "type": "header", "content": "Mobile layout" },
+    { "type": "range", "id": "card_width_mobile", "label": "Card width", "min": 25, "max": 60, "step": 1, "unit": "%", "default": 36 },
+    { "type": "range", "id": "image_height_mobile", "label": "Image height", "min": 70, "max": 180, "step": 5, "unit": "px", "default": 110 },
+    { "type": "range", "id": "card_gap_mobile", "label": "Card gap", "min": 0, "max": 30, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "heading_gap_mobile", "label": "Heading gap", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "title_gap_mobile", "label": "Image-to-title gap", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding", "min": 0, "max": 40, "step": 5, "unit": "px", "default": 15 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding", "min": 0, "max": 40, "step": 5, "unit": "px", "default": 15 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size", "min": 12, "max": 32, "step": 2, "unit": "px", "default": 20 },
+    { "type": "select", "id": "heading_alignment_mobile", "label": "Heading alignment", "options": [{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}], "default": "left" },
+    { "type": "range", "id": "title_size_mobile", "label": "Title size", "min": 10, "max": 20, "step": 2, "unit": "px", "default": 12 },
+    { "type": "select", "id": "title_alignment_mobile", "label": "Title alignment", "options": [{"value":"left","label":"Left"},{"value":"center","label":"Center"},{"value":"right","label":"Right"}], "default": "center" },
+    { "type": "header", "content": "Card style" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#000000" },
+    { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 30, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "image_padding", "label": "Image padding", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 6 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "primary" }
+  ],
+  "presets": [{ "name": "Collection carousel" }]
+}
 {% endschema %}
