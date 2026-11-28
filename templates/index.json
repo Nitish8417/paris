@@ -367,7 +367,7 @@
         "heading_alignment": "left",
         "columns_desktop": 5,
         "columns_mobile": 3,
-        "card_height": 200,
+        "card_height": 190,
         "enable_slider": true,
         "infinite": true,
         "show_arrows": false,
