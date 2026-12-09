@@ -18,6 +18,7 @@
       >
         <div class="table-scrolls " id="main-cart" data-section-id="{{ section.id }}" data-id="{{ section.id }}">
           {% if cart.item_count == 0 %}
+            <h1 class="visually-hidden">{{ 'sections.cart.title' | t }}</h1>
             <h3 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h3>
             <a href="{{ routes.all_products_collection_url }}" class="button link-underline">
               {{ 'general.continue_shopping' | t }}
@@ -25,12 +26,12 @@
           {% else %}
             <form action="{{ routes.cart_url }}" class="cart-form" method="post" id="cart" data-cart-form>
               <div class="heading-header">
-                <h3 class="cart-heading">
+                <h1 class="cart-heading h3 seo-h1-plain">
                   {{ 'sections.cart.title' | t }}
                   <small class="font-body textLarge"
                     >({{ 'sections.cart.cart_count' | t: count: cart.item_count }})</small
                   >
-                </h3>
+                </h1>
               </div>
               <div class="table-scroll " id="" data-id="">
                 <div class="cart-contents">

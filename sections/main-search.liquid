@@ -9,7 +9,13 @@
         <div class="grid-row">
           <div class="grid-item-md-12">
             <div class="heading-header align-center">
-              <h3>{{ 'templates.search.title' | t }}</h3>
+              <h1 class="h3 seo-h1-plain">
+                {%- if search.performed and search.terms != blank -%}
+                  Search results for &ldquo;{{ search.terms | escape }}&rdquo;
+                {%- else -%}
+                  Search Techty
+                {%- endif -%}
+              </h1>
             </div>
             <div class="search-wrapper">
               <div class="search-box">

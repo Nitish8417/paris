@@ -5,7 +5,15 @@
            <{% if block.settings.image_link != blank %}a href="{{ block.settings.image_link }}"{% else %}div{% endif %} id="block-{{ block.id }}" class="multi-logo-block logo-shape-{{ section.settings.logo_shape }}{% if section.settings.images_height or section.settings.logo_shape == 'circle' %} card-height-true{% endif %} {% if section.settings.show_card_background  %}logo-background{% endif %} {% if section.settings.show_card_border %}logo-border{% endif %}">
                   {% liquid 
                    if block.settings.image != blank
-                      render 'image', image: block.settings.image
+                      assign logo_alt = block.settings.image.alt
+                      if logo_alt == blank and block.settings.image_link contains '/collections/'
+                        assign logo_handle = block.settings.image_link | split: '?' | first | split: '/' | last
+                        assign logo_alt = collections[logo_handle].title
+                        if logo_alt != blank
+                          assign logo_alt = logo_alt | append: ' logo'
+                        endif
+                      endif
+                      render 'image', image: block.settings.image, alt: logo_alt
                     else
                       echo 'logo' | placeholder_svg_tag: 'placeholder-svg'
                     endif 

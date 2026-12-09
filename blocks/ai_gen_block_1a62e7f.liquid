@@ -38,10 +38,19 @@ assign link_key='slide_' | append:i | append:'_link'
 assign image=block.settings[image_key]
 assign caption=block.settings[caption_key]
 assign slide_link=block.settings[link_key]
+assign slide_alt=image.alt | default: caption
+if slide_alt == blank and slide_link != blank
+  assign slide_link_handle=slide_link | split:'?' | first | split:'/' | last
+  if slide_link contains '/products/'
+    assign slide_alt=all_products[slide_link_handle].title
+  elsif slide_link contains '/collections/'
+    assign slide_alt=collections[slide_link_handle].title
+  endif
+endif
 %}
 {% if image != blank or caption != blank or slide_link != blank or forloop.first %}
 <div class="ai-slideshow-{{ ai_gen_id }}__slide" data-slideshow-slide>
-{% if image != blank %}<img class="ai-slideshow-{{ ai_gen_id }}__media" src="{{ image | image_url: width:2000 }}" alt="{{ image.alt | escape }}" loading="lazy" width="{{ image.width }}" height="{{ image.height }}">{% else %}<div class="ai-slideshow-{{ ai_gen_id }}__placeholder">{{ 'image' | placeholder_svg_tag }}{% if forloop.first %}<span class="ai-slideshow-{{ ai_gen_id }}__empty-state">Add an image to this slide</span>{% endif %}</div>{% endif %}
+{% if image != blank %}<img class="ai-slideshow-{{ ai_gen_id }}__media" src="{{ image | image_url: width:2000 }}" alt="{{ slide_alt | escape }}" loading="lazy" width="{{ image.width }}" height="{{ image.height }}">{% else %}<div class="ai-slideshow-{{ ai_gen_id }}__placeholder">{{ 'image' | placeholder_svg_tag }}{% if forloop.first %}<span class="ai-slideshow-{{ ai_gen_id }}__empty-state">Add an image to this slide</span>{% endif %}</div>{% endif %}
 {% if caption != blank %}<p class="ai-slideshow-{{ ai_gen_id }}__caption">{{ caption | escape }}</p>{% endif %}
 {% if slide_link != blank %}<a class="ai-slideshow-{{ ai_gen_id }}__slide-link" href="{{ slide_link | escape }}" aria-label="{{ caption | default:'Open slide link' | escape }}"></a>{% endif %}
 </div>

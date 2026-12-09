@@ -87,7 +87,8 @@
                 <span class="techty-collections__frame" aria-hidden="true"></span>
                 <div class="techty-collections__image">
                   {%- if image_url != blank -%}
-                    {%- render 'image', image: image_url -%}
+                    {%- assign tile_alt = image_url.alt | default: card_title -%}
+                    {%- render 'image', image: image_url, alt: tile_alt -%}
                   {%- else -%}
                     {%- assign placeholder_image_index = forloop.index0 | modulo: 4 | plus: 1 -%}
                     {%- assign placeholder_image = 'collection-apparel-' | append: placeholder_image_index -%}

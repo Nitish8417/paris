@@ -10,7 +10,32 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
-    {% render 'meta-tags' %}
+    {%- comment -%} SEO overrides (Techty SEO sheet, 9 Dec 2026): templates without admin SEO fields {%- endcomment -%}
+    {%- liquid
+      assign seo_title = page_title
+      assign seo_description = page_description
+      assign seo_title_override = false
+      assign seo_noindex = false
+      if request.page_type == 'collection' and collection.handle == 'all'
+        assign seo_title = 'All Products | Gadgets, Chargers, Audio & Smart Home Tech'
+        assign seo_description = 'Browse every Techty product in one place: power banks, chargers, cables, audio, gaming gear, car tech and smart home gadgets from Anker, UGREEN and Xiaomi.'
+        assign seo_title_override = true
+      elsif request.page_type == 'search'
+        assign seo_title = 'Search Techty | Find Gadgets, Chargers & Tech Accessories'
+        assign seo_description = 'Search the Techty catalogue by product name, brand or model number to find chargers, power banks, audio, gaming and smart home gear for your devices.'
+        assign seo_title_override = true
+        assign seo_noindex = true
+      elsif request.page_type == 'cart'
+        assign seo_title = 'Your Shopping Cart | Review Items Before Checkout | Techty'
+        assign seo_description = 'Review the items in your Techty cart, update quantities and check your order total before you continue to checkout, where delivery details are shown.'
+        assign seo_title_override = true
+        assign seo_noindex = true
+      endif
+    -%}
+    {%- if seo_noindex -%}
+      <meta name="robots" content="noindex, follow">
+    {%- endif %}
+    {% render 'meta-tags', seo_title: seo_title, seo_description: seo_description %}
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
@@ -20,14 +45,14 @@
     {%- endunless -%}
 
     <title>
-      {{ page_title }}
+      {{ seo_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless seo_title_override or seo_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    {% if seo_description != blank %}
+      <meta name="description" content="{{ seo_description | escape }}">
     {% endif %}
     {{ content_for_header }}
     {% render 'style-variable' %}
@@ -47,6 +72,9 @@
     {% sections 'header-group' %}
     {% sections 'Overlay-group' %}
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {%- if request.page_type == 'index' -%}
+        <h1 class="visually-hidden">Curated Tech, Gadgets &amp; Accessories in Kuwait</h1>
+      {%- endif -%}
       {{ content_for_layout }}
     </main>
     {% sections 'footer-group' %}
@@ -251,6 +279,53 @@
       body:not(.template-index) .content-for-layout .page-split-banner h1:first-child::after {
         content: none !important;
         display: none !important;
+      }
+
+      /* SEO heading-level changes (9 Dec 2026): new H1s keep their previous H2/H3 look */
+      .visually-hidden {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        clip: rect(0 0 0 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+      }
+
+      body:not(.template-index) .content-for-layout h1.product-title,
+      body:not(.template-index) .content-for-layout h1.seo-h1-plain {
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background: none !important;
+        color: var(--mainHeadingColor) !important;
+        text-align: inherit !important;
+        overflow: visible !important;
+        position: static !important;
+      }
+
+      body:not(.template-index) .content-for-layout h1.product-title {
+        font-size: clamp(22px, 3vw, 32px) !important;
+        line-height: 1.2 !important;
+        padding: 6px 0 !important;
+      }
+
+      body:not(.template-index) .content-for-layout h1.seo-h1-plain {
+        font-size: calc(var(--h3Text) * var(--headingFontScale)) !important;
+        line-height: var(--headingBaseLineHeight) !important;
+        padding: 0 0 12px !important;
+      }
+
+      body:not(.template-index) .content-for-layout h1.product-title::after,
+      body:not(.template-index) .content-for-layout h1.seo-h1-plain::after {
+        content: none !important;
+        display: none !important;
+      }
+
+      body:not(.template-index) .content-for-layout p.facet-mobile-title {
+        font-size: clamp(22px, 3vw, 32px) !important;
+        line-height: 1.2 !important;
       }
 
       /* Collection split banner: image must cover the full right panel */

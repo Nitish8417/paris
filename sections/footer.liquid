@@ -87,12 +87,12 @@
           {%- for block in menu_blocks -%}
             <div class="tt-footer__col footer-nav-menu{% if section.settings.open_menu_mobile %} active{% endif %}" {{ block.shopify_attributes }}>
               {%- if block.settings.heading != blank -%}
-                <h2 class="tt-footer__title" data-accordian-head>
+                <p class="tt-footer__title h4" role="heading" aria-level="2" data-accordian-head>
                   {{ block.settings.heading | escape }}
                   <span class="tt-footer__chevron" aria-hidden="true">
                     <svg width="12" height="8" viewBox="0 0 14 8" fill="none"><path d="M12.6667 1L6.83333 6.83333L1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
-                </h2>
+                </p>
               {%- endif -%}
               {%- if block.settings.menu != blank -%}
                 <ul
@@ -111,7 +111,7 @@
 
           {%- if has_contact -%}
             <div class="tt-footer__col tt-footer__col--contact">
-              <h2 class="tt-footer__title tt-footer__title--static">{{ section.settings.contact_heading | escape }}</h2>
+              <p class="tt-footer__title tt-footer__title--static h4" role="heading" aria-level="2">{{ section.settings.contact_heading | escape }}</p>
               <ul class="tt-footer__contact" role="list">
                 {%- if section.settings.contact_phone != blank -%}
                   <li>

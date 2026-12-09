@@ -76,19 +76,34 @@
           {% else %}
             <div class="hero-media-img">
               {% liquid
+                # SEO alt fallback: own alt -> other device image alt -> heading -> linked collection/product title
+                assign slide_alt = block.settings.image_desktop.alt | default: block.settings.image_mobile.alt | default: block.settings.heading | strip_html | strip
+                if slide_alt == blank and block.settings.btn_link_1 != blank
+                  assign slide_link_handle = block.settings.btn_link_1 | split: '?' | first | split: '/' | last
+                  if block.settings.btn_link_1 contains '/collections/'
+                    assign slide_alt = collections[slide_link_handle].title
+                  elsif block.settings.btn_link_1 contains '/products/'
+                    assign slide_alt = all_products[slide_link_handle].title
+                  endif
+                  if slide_alt != blank
+                    assign slide_alt = slide_alt | append: ' banner'
+                  endif
+                endif
+                assign mobile_alt = block.settings.image_mobile.alt | default: slide_alt
+                assign desktop_alt = block.settings.image_desktop.alt | default: slide_alt
                 assign mobile_img = false
                 assign placeholder_slide = forloop.index | modulo: 2
                 if block.settings.image_mobile != blank
                   assign mobile_img = true
                   assign mobile_class = 'mobile-img'
-                  render 'image', image: block.settings.image_mobile, class: mobile_class
+                  render 'image', image: block.settings.image_mobile, class: mobile_class, alt: mobile_alt
                 endif
                 assign desktop_class = fadeanimateClass
                 if mobile_img
                   assign desktop_class = 'desktop-img ' | append: fadeanimateClass
                 endif
                 if block.settings.image_desktop != blank
-                  render 'image', image: block.settings.image_desktop, class: desktop_class
+                  render 'image', image: block.settings.image_desktop, class: desktop_class, alt: desktop_alt
                 elsif block.settings.image_desktop == blank and mobile_img
                   if placeholder_slide == 1
                     assign placeholde_class = 'placeholder-svg ' | append: fadeanimateClass
