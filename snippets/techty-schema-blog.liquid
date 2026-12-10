@@ -1,0 +1,29 @@
+{%- comment -%}
+  SCH-008a: Blog listing (/blogs/news). DEPLOY ONLY after real articles are published and the placeholder text
+  ("Add Heading here / Add text here") is removed. Lists the articles visible on the current page.
+{%- endcomment -%}
+{%- assign site_url = 'https://techty.com' -%}
+{%- if blog.articles_count > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "@id": {{ site_url | append: blog.url | append: '#blog' | json }},
+  "url": {{ site_url | append: blog.url | json }},
+  "name": {{ blog.title | json }},
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://techty.com/#website" },
+  "publisher": { "@type": "OnlineStore", "@id": "https://techty.com/#organization", "name": {{ shop.name | json }} },
+  "blogPost": [
+    {%- for a in blog.articles limit: 20 -%}
+    {
+      "@type": "BlogPosting",
+      "headline": {{ a.title | truncate: 110 | json }},
+      "url": {{ site_url | append: a.url | json }},
+      "datePublished": {{ a.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}

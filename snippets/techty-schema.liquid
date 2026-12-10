@@ -1,0 +1,37 @@
+{%- comment -%}
+  TECHTY STRUCTURED DATA ROUTER (Wronit). Render ONCE in layout/theme.liquid, immediately before </head>:
+    {%- render 'techty-schema' -%}
+  Global objects (request, product, collection, page, blog, article, shop, canonical_url) are available inside render.
+{%- endcomment -%}
+{%- case request.page_type -%}
+  {%- when 'index' -%}
+    {%- render 'techty-schema-organization' -%}
+    {%- render 'techty-schema-webpage', schema_type: 'WebPage' -%}
+  {%- when 'product' -%}
+    {%- render 'techty-schema-product' -%}
+    {%- render 'techty-schema-breadcrumb' -%}
+  {%- when 'collection' -%}
+    {%- render 'techty-schema-collection' -%}
+    {%- render 'techty-schema-breadcrumb' -%}
+  {%- when 'list-collections' -%}
+    {%- render 'techty-schema-breadcrumb' -%}
+  {%- when 'page' -%}
+    {%- case page.handle -%}
+      {%- when 'about-techty' -%}
+        {%- render 'techty-schema-organization' -%}
+        {%- render 'techty-schema-webpage', schema_type: 'AboutPage' -%}
+      {%- when 'contact-us' -%}
+        {%- render 'techty-schema-webpage', schema_type: 'ContactPage' -%}
+      {%- when 'faqs' -%}
+        {%- render 'techty-schema-faq' -%}
+      {%- else -%}
+        {%- render 'techty-schema-webpage', schema_type: 'WebPage' -%}
+    {%- endcase -%}
+    {%- render 'techty-schema-breadcrumb' -%}
+  {%- when 'blog' -%}
+    {%- render 'techty-schema-blog' -%}
+    {%- render 'techty-schema-breadcrumb' -%}
+  {%- when 'article' -%}
+    {%- render 'techty-schema-article' -%}
+    {%- render 'techty-schema-breadcrumb' -%}
+{%- endcase -%}

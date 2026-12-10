@@ -1,0 +1,32 @@
+{%- comment -%}
+  SCH-001 (WebPage on homepage), SCH-002 (AboutPage), SCH-00x (ContactPage / generic pages).
+  Usage: {%- render 'techty-schema-webpage', schema_type: 'AboutPage' -%}
+{%- endcomment -%}
+{%- assign schema_type = schema_type | default: 'WebPage' -%}
+{%- assign page_id = canonical_url | append: '#webpage' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": {{ schema_type | json }},
+  "@id": {{ page_id | json }},
+  "url": {{ canonical_url | json }},
+  "name": {{ page_title | strip | json }},
+  {%- if page_description != blank %}
+  "description": {{ page_description | strip_html | strip | json }},
+  {%- endif %}
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://techty.com/#website" },
+  {%- if schema_type == 'AboutPage' or schema_type == 'ContactPage' %}
+  "mainEntity": { "@id": "https://techty.com/#organization" },
+  {%- endif %}
+  {%- if request.page_type != 'index' %}
+  "breadcrumb": { "@id": {{ canonical_url | append: '#breadcrumb' | json }} },
+  {%- endif %}
+  "about": { "@id": "https://techty.com/#organization" },
+  "publisher": {
+    "@type": "OnlineStore",
+    "@id": "https://techty.com/#organization",
+    "name": {{ shop.name | json }}
+  }
+}
+</script>

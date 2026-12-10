@@ -1,0 +1,13 @@
+{%- comment -%} SCH-001b: Organization-level MerchantReturnPolicy. Source: https://techty.com/policies/refund-policy (re-verified 4 Dec 2026: 14 days from purchase; customer pays return shipping). Do not change merchantReturnDays unless the live page changes. Public contact on that page still said support@ on 4 Dec — correct the page to info@techty.com in the same release (TECH-008); this object does not include an email. Outputs a JSON object only (no <script>). {%- endcomment -%}
+{
+  "@type": "MerchantReturnPolicy",
+  "@id": "https://techty.com/#return-policy",
+  "applicableCountry": "KW",
+  "returnPolicyCountry": "KW",
+  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+  "merchantReturnDays": 14,
+  "itemCondition": "https://schema.org/NewCondition",
+  "returnMethod": "https://schema.org/ReturnByMail",
+  "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
+  "merchantReturnLink": "https://techty.com/policies/refund-policy"
+}

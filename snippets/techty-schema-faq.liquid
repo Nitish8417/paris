@@ -1,0 +1,59 @@
+{%- comment -%}
+  SCH-003: FAQPage for https://techty.com/pages/faqs ONLY.
+  Questions/answers copied VERBATIM from the visible page on 13 Nov 2026. If the page text changes, update this file in the same release.
+  NOTE: Google shows FAQ rich results only for well-known authoritative government/health sites; this markup is for
+  entity/answer clarity (AEO/GEO), not a rich-result play. Official shipping is 1–2 working days (Purnima, 4 Dec 2026). These answers already use that timeline. Deploy in the same release as TECH-008 so /policies/shipping-policy no longer says 2–3 days. If the page text changes, update this file in the same release.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://techty.com/pages/faqs#faq",
+  "url": "https://techty.com/pages/faqs",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://techty.com/#website" },
+  "publisher": { "@type": "OnlineStore", "@id": "https://techty.com/#organization", "name": {{ shop.name | json }} },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do Techty products come with a warranty?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, and the length is printed on each product page under the Warranty section, it varies by brand and item. As examples, the RAVPower jump starters carry 18 months and the Ugreen LP592 laptop stand carries two years. Check the specific product page before buying, or call +965 2228 0345 and we'll confirm." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make a warranty claim?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Call +965 2228 0345 or email info@techty.com with your order number and a short description of the fault. Keep the original packaging and accessories where you can, it makes the process faster. For heavy items already installed, issues are handled through technical support or a warranty claim rather than a return." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Techty deliver for free in Kuwait?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Orders over KD 20 ship free within Kuwait City limits. Under KD 20 there's a KD 2 delivery fee. Outlying areas Wafra, Khairan, Kabd, Abdaly, Sabah Al Ahmad, Nuwaiseeb and similar are a flat KD 6 for small items, or KD 30 for anything heavy enough to need a larger vehicle." }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast is delivery in Kuwait?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Most orders arrive within one to two working days. Pre-order items take longer usually 12 to 15 working days and customised orders can run to 10 working days or more. If a product is listed as pre-order on its page, that timeline applies rather than the standard one." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get an item that's out of stock?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Often, yes. Message us on WhatsApp at +965 2228 0345 with the product name and we'll tell you whether it's due back and roughly when. Some items can be ordered in specially, depending on the brand." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \"pre-order\" mean on a product page?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The item isn't in stock yet but you can reserve one now. Pre-orders usually ship in 12 to 15 working days rather than the standard one to two. If your order mixes pre-order and in-stock items, tell us whether you'd like them shipped together or separately." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you ship outside Kuwait?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, across the GCC, plus Jordan and Lebanon. International orders usually take 3 to 10 working days depending on destination and how quickly customs clears. You'll get a tracking number once it ships. Customs duties and import taxes in the destination country are the buyer's responsibility." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the products work with Kuwait plugs and voltage?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Kuwait uses the Type G three-pin socket at 240V, the same as the UK. Wall chargers and mains-powered devices stocked for the Gulf market come with the correct plug fitted. The plug type is listed in the specification section on each product page." }
+    }
+  ]
+}
+</script>

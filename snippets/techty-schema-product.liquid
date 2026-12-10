@@ -1,0 +1,151 @@
+{%- comment -%}
+  SCH-005: Product / ProductGroup for templates/product.* - REPLACES the theme's invalid Product JSON-LD block (extra "}" bug).
+  - Single-variant products  -> Product + Offer
+  - Multi-variant products   -> ProductGroup + hasVariant (Product + Offer per variant)
+  - GTIN output as STRING, only when barcode is 8/12/13/14 digits.
+  - Official delivery time (Purnima, 4 Dec 2026): 1–2 working days. transitTime minValue 1 maxValue 2 is correct. Fees seen 4 Dec on /pages/shipping-policy and FAQs (free when price >= KD 20, otherwise KD 2; outlying KD 6 / KD 30) may be marked up only if they remain on the official shipping policy after TECH-008 corrects /policies/shipping-policy. Do not invent other rates.
+    NOTE: Kuwait City vs outlying-area (KD 6 / KD 30) rates cannot be expressed without postal codes -> only the city rate is marked up.
+    Heavy/large items (KD 30 larger-vehicle fee) are excluded from shippingDetails via heavy_types (CLIENT CONFIRMATION REQUIRED for the list).
+  - Return policy is declared once at Organization level (SCH-001b) and referenced here.
+  - NO aggregateRating / review: the store has no review system (verified). Add only when a genuine review app is live.
+{%- endcomment -%}
+{%- assign site_url = 'https://techty.com' -%}
+{%- assign product_url = site_url | append: product.url -%}
+{%- assign currency = cart.currency.iso_code | default: 'KWD' -%}
+{%- assign free_shipping_threshold = 2000 -%}
+{%- comment -%} Heavy/large items (KD 30 larger-vehicle fee): add product tag 'heavy-delivery' in Shopify admin. Starter rules below = CLIENT CONFIRMATION REQUIRED. {%- endcomment -%}
+{%- assign heavy_types = 'TV' | split: ',' -%}
+{%- assign heavy_vendors = 'King Smith,KingSmith' | split: ',' -%}
+{%- assign is_heavy = false -%}
+{%- if heavy_types contains product.type or heavy_vendors contains product.vendor or product.tags contains 'heavy-delivery' -%}{%- assign is_heavy = true -%}{%- endif -%}
+{%- capture product_description -%}{{ product.description | strip_html | replace: '&amp;', '&' | replace: '&nbsp;', ' ' | replace: '&quot;', '"' | replace: '&#39;', "'" | strip | truncate: 4900 }}{%- endcapture -%}
+{%- capture product_images -%}[{%- for image in product.images limit: 6 -%}{{ image | image_url: width: 1200 | prepend: 'https:' | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+{%- assign use_group = true -%}
+{%- if product.has_only_default_variant or product.variants.size == 1 -%}{%- assign use_group = false -%}{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+  {
+    {%- if use_group %}
+    "@type": "ProductGroup",
+    "@id": {{ product_url | append: '#product' | json }},
+    "productGroupID": {{ product.id | append: '' | json }},
+    {%- assign varies = '' -%}
+    {%- for option in product.options_with_values -%}
+      {%- assign oname = option.name | downcase -%}
+      {%- if oname == 'color' or oname == 'colour' or oname == 'band color' -%}{%- assign varies = varies | append: 'https://schema.org/color|' -%}{%- endif -%}
+      {%- if oname == 'size' -%}{%- assign varies = varies | append: 'https://schema.org/size|' -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign varies_list = varies | split: '|' | uniq -%}
+    {%- if varies_list.size > 0 %}
+    "variesBy": {{ varies_list | json }},
+    {%- endif %}
+    {%- else %}
+    "@type": "Product",
+    "@id": {{ product_url | append: '#product' | json }},
+    {%- endif %}
+    "name": {{ product.title | json }},
+    "url": {{ product_url | json }},
+    "description": {{ product_description | json }},
+    "image": {{ product_images }},
+    {%- if product.type != blank %}
+    "category": {{ product.type | json }},
+    {%- endif %}
+    "brand": {
+      "@type": "Brand",
+      "name": {{ product.vendor | json }}
+    },
+    {%- if use_group %}
+    "hasVariant": [
+      {%- for variant in product.variants -%}
+      {
+        "@type": "Product",
+        "@id": {{ product_url | append: '?variant=' | append: variant.id | append: '#variant' | json }},
+        "name": {{ product.title | append: ' - ' | append: variant.title | json }},
+        {%- if variant.sku != blank %}
+        "sku": {{ variant.sku | json }},
+        {%- endif %}
+        {%- assign bc = variant.barcode | strip -%}
+        {%- assign bc_nondigits = bc | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+        {%- if bc != blank and bc_nondigits == '' -%}{%- if bc.size == 8 or bc.size == 12 or bc.size == 13 or bc.size == 14 %}
+        "gtin": {{ bc | json }},
+        {%- endif -%}{%- endif %}
+        {%- for option in product.options_with_values -%}
+          {%- assign oname = option.name | downcase -%}
+          {%- if oname == 'color' or oname == 'colour' or oname == 'band color' %}
+        "color": {{ variant.options[forloop.index0] | json }},
+          {%- elsif oname == 'size' %}
+        "size": {{ variant.options[forloop.index0] | json }},
+          {%- endif -%}
+        {%- endfor %}
+        {%- if variant.featured_image %}
+        "image": {{ variant.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},
+        {%- endif %}
+        "offers": {
+          "@type": "Offer",
+          "url": {{ product_url | append: '?variant=' | append: variant.id | json }},
+          "priceCurrency": {{ currency | json }},
+          "price": {{ variant.price | divided_by: 100.0 }},
+          "availability": {% if variant.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
+          "itemCondition": "https://schema.org/NewCondition",
+          {%- unless is_heavy %}
+          "shippingDetails": { "@id": {% if variant.price >= free_shipping_threshold %}"https://techty.com/#shipping-kw-free"{% else %}"https://techty.com/#shipping-kw-standard"{% endif %} },
+          {%- endunless %}
+          "hasMerchantReturnPolicy": { "@id": "https://techty.com/#return-policy" },
+          "seller": { "@type": "OnlineStore", "@id": "https://techty.com/#organization", "name": {{ shop.name | json }} }
+        }
+      }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+    {%- else -%}
+    {%- assign variant = product.selected_or_first_available_variant %}
+    {%- if variant.sku != blank %}
+    "sku": {{ variant.sku | json }},
+    {%- endif %}
+    {%- assign bc = variant.barcode | strip -%}
+    {%- assign bc_nondigits = bc | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9' -%}
+    {%- if bc != blank and bc_nondigits == '' -%}{%- if bc.size == 8 or bc.size == 12 or bc.size == 13 or bc.size == 14 %}
+    "gtin": {{ bc | json }},
+    {%- endif -%}{%- endif %}
+    "offers": {
+      "@type": "Offer",
+      "url": {{ product_url | json }},
+      "priceCurrency": {{ currency | json }},
+      "price": {{ variant.price | divided_by: 100.0 }},
+      "availability": {% if variant.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
+      "itemCondition": "https://schema.org/NewCondition",
+      {%- unless is_heavy %}
+      "shippingDetails": { "@id": {% if variant.price >= free_shipping_threshold %}"https://techty.com/#shipping-kw-free"{% else %}"https://techty.com/#shipping-kw-standard"{% endif %} },
+      {%- endunless %}
+      "hasMerchantReturnPolicy": { "@id": "https://techty.com/#return-policy" },
+      "seller": { "@type": "OnlineStore", "@id": "https://techty.com/#organization", "name": {{ shop.name | json }} }
+    }
+    {%- endif %}
+  },
+  {
+    "@type": "OfferShippingDetails",
+    "@id": "https://techty.com/#shipping-kw-free",
+    "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": {{ currency | json }} },
+    "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KW" },
+    "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" },
+      "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }
+    }
+  },
+  {
+    "@type": "OfferShippingDetails",
+    "@id": "https://techty.com/#shipping-kw-standard",
+    "shippingRate": { "@type": "MonetaryAmount", "value": 2, "currency": {{ currency | json }} },
+    "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "KW" },
+    "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY" },
+      "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" }
+    }
+  },
+  {%- render 'techty-schema-return-policy' %}
+  ]
+}
+</script>

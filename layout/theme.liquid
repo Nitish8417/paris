@@ -35,6 +35,8 @@
     {%- if seo_noindex -%}
       <meta name="robots" content="noindex, follow">
     {%- endif %}
+    {%- comment -%} SCH-020 (Schema sheet): empty collection noindex {%- endcomment -%}
+    {% if collection.handle == "homepage-smart-living" and collection.products_count == 0 %}<meta name="robots" content="noindex, follow">{% endif %}
     {% render 'meta-tags', seo_title: seo_title, seo_description: seo_description %}
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
@@ -64,6 +66,8 @@
       }
     </script>
     {% render 'techty-menu-icons' %}
+    {%- comment -%} Techty structured data (Schema sheet, SCH-ROUTER, 10 Dec 2026) {%- endcomment -%}
+    {%- render 'techty-schema' -%}
   </head>
   <body class="{% if template == 'cart' %}template-cart{% endif %} main-wrapper">
     <a class="btn unstyled-link skip-to-content-link  focus-inside" href="#MainContent">

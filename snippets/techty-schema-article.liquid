@@ -1,0 +1,42 @@
+{%- comment -%}
+  SCH-008b: BlogPosting for /blogs/{blog}/{article} (future posts).
+  AUTHOR: Shopify article.author is the staff account name. CLIENT CONFIRMATION REQUIRED: use a real, named author
+  with a visible author bio, or set author_type to 'Organization' below to attribute posts to Techty.
+{%- endcomment -%}
+{%- assign site_url = 'https://techty.com' -%}
+{%- assign author_type = 'Person' -%}
+{%- assign article_url = site_url | append: article.url -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": {{ article_url | append: '#article' | json }},
+  "mainEntityOfPage": {{ article_url | json }},
+  "url": {{ article_url | json }},
+  "headline": {{ article.title | truncate: 110 | json }},
+  {%- if article.excerpt != blank %}
+  "description": {{ article.excerpt | strip_html | strip | truncate: 300 | json }},
+  {%- endif %}
+  {%- if article.image %}
+  "image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},
+  {%- endif %}
+  "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+  "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+  "inLanguage": "en",
+  {%- if author_type == 'Person' %}
+  "author": { "@type": "Person", "name": {{ article.author | json }} },
+  {%- else %}
+  "author": { "@id": "https://techty.com/#organization" },
+  {%- endif %}
+  {%- if article.tags.size > 0 %}
+  "keywords": {{ article.tags | join: ', ' | json }},
+  {%- endif %}
+  "isPartOf": { "@id": {{ site_url | append: blog.url | append: '#blog' | json }} },
+  "publisher": {
+    "@type": "OnlineStore",
+    "@id": "https://techty.com/#organization",
+    "name": {{ shop.name | json }},
+    "logo": { "@type": "ImageObject", "url": "https://techty.com/cdn/shop/files/white_logo_final_003d89c1-7cca-4859-9fea-55f0744fb510.png?v=1748347061" }
+  }
+}
+</script>

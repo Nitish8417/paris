@@ -1,0 +1,95 @@
+{%- comment -%}
+  SCH-006: BreadcrumbList for product, collection, list-collections, page, blog, article templates.
+  Product breadcrumb parent = (1) collection in URL, else (2) metafield custom.primary_collection (collection reference, recommended to create),
+  else (3) first product collection not in the exclusion list below.
+{%- endcomment -%}
+{%- assign site_url = 'https://techty.com' -%}
+{%- assign excluded_handles = 'all,frontpage,special-offers,back-to-school,homepage-smart-living,tech-accessories,mobile-accessories-power-banks-connectivity,audio-car-tech' | split: ',' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": {{ canonical_url | append: '#breadcrumb' | json }},
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://techty.com/"
+    }
+    {%- case request.page_type -%}
+      {%- when 'collection' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ collection.title | json }},
+      "item": {{ site_url | append: collection.url | json }}
+    }
+      {%- when 'list-collections' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Collections",
+      "item": "https://techty.com/collections"
+    }
+      {%- when 'product' -%}
+        {%- assign crumb_collection = nil -%}
+        {%- if collection and collection.handle != blank -%}
+          {%- assign crumb_collection = collection -%}
+        {%- elsif product.metafields.custom.primary_collection.value -%}
+          {%- assign crumb_collection = product.metafields.custom.primary_collection.value -%}
+        {%- else -%}
+          {%- for c in product.collections -%}
+            {%- unless excluded_handles contains c.handle -%}
+              {%- assign crumb_collection = c -%}
+              {%- break -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- assign pos = 2 -%}
+        {%- if crumb_collection -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ crumb_collection.title | json }},
+      "item": {{ site_url | append: crumb_collection.url | json }}
+    }
+          {%- assign pos = 3 -%}
+        {%- endif -%}
+    ,{
+      "@type": "ListItem",
+      "position": {{ pos }},
+      "name": {{ product.title | json }},
+      "item": {{ site_url | append: product.url | json }}
+    }
+      {%- when 'page' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ page.title | json }},
+      "item": {{ site_url | append: page.url | json }}
+    }
+      {%- when 'blog' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ blog.title | json }},
+      "item": {{ site_url | append: blog.url | json }}
+    }
+      {%- when 'article' -%}
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ blog.title | json }},
+      "item": {{ site_url | append: blog.url | json }}
+    }
+    ,{
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ article.title | json }},
+      "item": {{ site_url | append: article.url | json }}
+    }
+    {%- endcase %}
+  ]
+}
+</script>

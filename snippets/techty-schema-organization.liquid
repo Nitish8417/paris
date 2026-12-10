@@ -1,0 +1,72 @@
+{%- comment -%}
+  SCH-001: OnlineStore (Organization subtype) + WebSite. Render on homepage and About page only.
+  NAP verified on https://techty.com/pages/contact-us and the footer (4 Dec 2026) and confirmed by Purnima the same day: Techty is an ONLINE STORE; official phone +965 22280345 (schema telephone +96522280345); email info@techty.com; PostalAddress Hamad Al-Mubarak Street, Salmiya, Kuwait (addressCountry KW). Do not add ElectronicsStore or LocalBusiness.
+  Do not add: legalName, foundingDate, openingHours, geo, B2B/sales contactPoint, extra sameAs, or Arabic availableLanguage, unless the client later supplies them. hasMerchantReturnPolicy may be included using only values verified on /policies/refund-policy (14 days from purchase; customer pays return shipping, verified 4 Dec 2026). Re-copy if that page changes; do not invent a window.
+  LOGO: current file is a WHITE logo (for dark header). Replace logo_url with a dark/colour logo (min 112x112px) once supplied.
+{%- endcomment -%}
+{%- assign site_url = 'https://techty.com' -%}
+{%- assign logo_url = 'https://techty.com/cdn/shop/files/white_logo_final_003d89c1-7cca-4859-9fea-55f0744fb510.png?v=1748347061' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "OnlineStore",
+      "@id": "https://techty.com/#organization",
+      "name": {{ shop.name | json }},
+      "url": "https://techty.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": {{ logo_url | json }}
+      },
+      "image": {{ logo_url | json }},
+      "description": "Techty is a Kuwait-based one-stop shop for the tech you need and the tech you simply want. From gaming gear to modern electronics and clever home gadgets, we bring together carefully curated products designed to make everyday life smoother, smarter, and a lot more enjoyable.",
+      "slogan": "Not your average tech store.",
+      "email": "info@techty.com",
+      "telephone": "+96522280345",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hamad Al-Mubarak Street",
+        "addressLocality": "Salmiya",
+        "addressCountry": "KW"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+96522280345",
+          "email": "info@techty.com",
+          "areaServed": "KW",
+          "availableLanguage": "English"
+        }
+      ],
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Licence number",
+        "value": "2017/1408"
+      },
+      "sameAs": [
+        "https://www.instagram.com/techty.me/",
+        "https://www.tiktok.com/@techty.me1"
+      ],
+      "hasMerchantReturnPolicy": {%- render 'techty-schema-return-policy' -%}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://techty.com/#website",
+      "url": "https://techty.com/",
+      "name": {{ shop.name | json }},
+      "inLanguage": "en",
+      "publisher": { "@id": "https://techty.com/#organization" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://techty.com/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>
