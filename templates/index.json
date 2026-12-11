@@ -162,7 +162,7 @@
         "slide_3cgVhb": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/download_0d96b208-1b2e-41ca-a8b7-e0efaadd6bdd.jpg",
+            "image_desktop": "shopify://shop_images/download_0938c0f4-78ac-4ff6-8d80-7cd1baf7961f.jpg",
             "image_mobile": "shopify://shop_images/download_01869ea7-014d-44a9-a5e9-15bb5b023d11.jpg",
             "subheading": "",
             "heading": "",
@@ -183,7 +183,7 @@
             "btn_text_2": "",
             "btn_link_2": "shopify://collections/all",
             "btn_size_2": "medium",
-            "btn_as_link_2": false,
+            "btn_as_link_2": true,
             "heading_color": "#ffffff",
             "description_color": "#ffffff",
             "text_Overlay": "#000000",
