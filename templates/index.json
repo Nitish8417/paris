@@ -162,8 +162,8 @@
         "slide_3cgVhb": {
           "type": "slide",
           "settings": {
-            "image_desktop": "shopify://shop_images/download_f0076d7f-55b5-4b1a-8ae6-69cd7cad9ab2.jpg",
-            "image_mobile": "shopify://shop_images/download_17bc5432-14c3-4f91-98cf-41ff3b678d2c.jpg",
+            "image_desktop": "shopify://shop_images/download_0d96b208-1b2e-41ca-a8b7-e0efaadd6bdd.jpg",
+            "image_mobile": "shopify://shop_images/download_01869ea7-014d-44a9-a5e9-15bb5b023d11.jpg",
             "subheading": "",
             "heading": "",
             "heading_size": "h2",
@@ -177,7 +177,7 @@
             "mobile_content_position": "down-start",
             "mobile_content_alignment": "left",
             "btn_text_1": "Shop now",
-            "btn_link_1": "shopify://collections/dji",
+            "btn_link_1": "shopify://collections/tvs-home-theatres",
             "btn_size_1": "medium",
             "btn_as_link_1": false,
             "btn_text_2": "",
