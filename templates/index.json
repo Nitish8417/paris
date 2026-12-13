@@ -161,6 +161,7 @@
         },
         "slide_3cgVhb": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image_desktop": "shopify://shop_images/download_0938c0f4-78ac-4ff6-8d80-7cd1baf7961f.jpg",
             "image_mobile": "shopify://shop_images/download_01869ea7-014d-44a9-a5e9-15bb5b023d11.jpg",
