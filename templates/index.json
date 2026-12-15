@@ -161,10 +161,9 @@
         },
         "slide_3cgVhb": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image_desktop": "shopify://shop_images/download_0938c0f4-78ac-4ff6-8d80-7cd1baf7961f.jpg",
-            "image_mobile": "shopify://shop_images/download_01869ea7-014d-44a9-a5e9-15bb5b023d11.jpg",
+            "image_desktop": "shopify://shop_images/Xiaomi_TV_S_Mini_LED_Series.jpg",
+            "image_mobile": "shopify://shop_images/techty_web_banners_8_80c343a2-3054-4b74-8ccc-bac48f0bbc6f.jpg",
             "subheading": "",
             "heading": "",
             "heading_size": "h2",
