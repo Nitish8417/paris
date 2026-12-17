@@ -597,20 +597,6 @@
     "multi_video_banner_pUPgEJ": {
       "type": "multi-video-banner",
       "blocks": {
-        "video_eFwFWi": {
-          "type": "video",
-          "settings": {
-            "video": "https://youtu.be/Qh1Gj3CJsQs?si=eV7fvEJCgMXyrXap",
-            "cover_image": "shopify://shop_images/DJIOsmoPocket3CreatorComboET-EH50MagneticDesktopHolder_3.jpg",
-            "heading": "DJI Power Mini 1000",
-            "text": "",
-            "button_label": "",
-            "button_link": "",
-            "content_h": "center",
-            "content_v": "bottom",
-            "text_color": "#F3F5FB"
-          }
-        },
         "video_qBzPrD": {
           "type": "video",
           "settings": {
@@ -619,6 +605,19 @@
             "text": "",
             "button_label": "Soundcore A30",
             "button_link": "shopify://products/soundcore-a30-smart-anc-sleep-earbuds",
+            "content_h": "center",
+            "content_v": "bottom",
+            "text_color": "#ffffff"
+          }
+        },
+        "video_eAtcbz": {
+          "type": "video",
+          "settings": {
+            "video": "https://youtu.be/Qh1Gj3CJsQs?si=v_zG18qkfCZNybUT",
+            "heading": "",
+            "text": "",
+            "button_label": "DJI Power 1000 Mini Portable Power Station",
+            "button_link": "https://techty.com/products/dji-power-1000-mini-portable-power-station",
             "content_h": "center",
             "content_v": "bottom",
             "text_color": "#ffffff"
@@ -652,8 +651,8 @@
         }
       },
       "block_order": [
-        "video_eFwFWi",
         "video_qBzPrD",
+        "video_eAtcbz",
         "video_7kGdtE",
         "video_FQc8YV"
       ],
