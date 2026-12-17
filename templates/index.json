@@ -281,6 +281,13 @@
             "heading": ""
           }
         },
+        "collection_FwiJWT": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "heading": "Collection name"
+          }
+        },
         "collection_NfPnYP": {
           "type": "collection",
           "settings": {
@@ -348,6 +355,7 @@
       },
       "block_order": [
         "collection_mECwwp",
+        "collection_FwiJWT",
         "collection_NfPnYP",
         "collection_k6i6Mw",
         "collection_gHGXhn",
