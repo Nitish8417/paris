@@ -597,19 +597,6 @@
     "multi_video_banner_pUPgEJ": {
       "type": "multi-video-banner",
       "blocks": {
-        "video_qBzPrD": {
-          "type": "video",
-          "settings": {
-            "video": "https://www.youtube.com/watch?v=KBNDckehs6A",
-            "heading": "",
-            "text": "",
-            "button_label": "Soundcore A30",
-            "button_link": "shopify://products/soundcore-a30-smart-anc-sleep-earbuds",
-            "content_h": "center",
-            "content_v": "bottom",
-            "text_color": "#ffffff"
-          }
-        },
         "video_eAtcbz": {
           "type": "video",
           "settings": {
@@ -636,6 +623,19 @@
             "text_color": "#ffffff"
           }
         },
+        "video_qBzPrD": {
+          "type": "video",
+          "settings": {
+            "video": "https://www.youtube.com/watch?v=KBNDckehs6A",
+            "heading": "",
+            "text": "",
+            "button_label": "Soundcore A30",
+            "button_link": "shopify://products/soundcore-a30-smart-anc-sleep-earbuds",
+            "content_h": "center",
+            "content_v": "bottom",
+            "text_color": "#ffffff"
+          }
+        },
         "video_FQc8YV": {
           "type": "video",
           "settings": {
@@ -651,9 +651,9 @@
         }
       },
       "block_order": [
-        "video_qBzPrD",
         "video_eAtcbz",
         "video_7kGdtE",
+        "video_qBzPrD",
         "video_FQc8YV"
       ],
       "name": "YouTube video banner",
