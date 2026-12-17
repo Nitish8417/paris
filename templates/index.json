@@ -606,9 +606,9 @@
             "text": "",
             "button_label": "",
             "button_link": "",
-            "content_h": "left",
+            "content_h": "center",
             "content_v": "bottom",
-            "text_color": "#ffffff"
+            "text_color": "#F3F5FB"
           }
         },
         "video_qBzPrD": {
